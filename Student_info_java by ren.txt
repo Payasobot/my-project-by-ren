@@ -1,0 +1,98 @@
+package trylang;
+import java.util.Scanner;
+
+public class Student_info {
+    public static void main(String args[]) { 
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Hello, welcome to my page!");
+        System.out.print("Ready ka na ba? (yes/no): "); 
+        String ready = sc.nextLine(); 
+
+        if (ready.equalsIgnoreCase("yes")) {
+            System.out.println("Ok, here's the question!");
+
+            while (true) {
+                System.out.print("\nPili ka: (count/calculator/exit): ");
+                String pili = sc.nextLine();
+
+                // ✅ COUNT OPTION
+                if (pili.equalsIgnoreCase("count")) {
+                    System.out.print("Enter first number: ");
+                    int a = sc.nextInt();
+                    System.out.print("Enter second number: ");
+                    int b = sc.nextInt();
+                    sc.nextLine(); // linis buffer
+
+                    System.out.println("\nCounting from " + a + " to " + b + ":");
+                    while (a <= b) {
+                        System.out.println(a);
+                        a++;
+                    }
+                }
+
+                // ✅ CALCULATOR OPTION
+                else if (pili.equalsIgnoreCase("calculator")) {
+                    System.out.print("Enter first number: ");
+                    int first = sc.nextInt();
+                    System.out.print("Choose an operator (+, -, *, /): ");
+                    char op = sc.next().charAt(0);
+                    System.out.print("Enter second number: ");
+                    int second = sc.nextInt();
+                    sc.nextLine(); // linis buffer
+
+                    double result = 0;
+
+                    switch (op) {
+                        case '+':
+                            result = first + second;
+                            break;
+                        case '-':
+                            result = first - second;
+                            break;
+                        case '*':
+                            result = first * second;
+                            break;
+                        case '/':
+                            if (second != 0)
+                                result = (double) first / second;
+                            else {
+                                System.out.println("Error: Division by zero!");
+                                continue;
+                            }
+                            break;
+                        default:
+                            System.out.println("Invalid operator!");
+                            continue;
+                    }
+
+                    System.out.println("Result: " + result);
+                }
+
+                // ✅ EXIT OPTION
+                else if (pili.equalsIgnoreCase("exit")) {
+                    System.out.println("Salamat! Bye 👋");
+                    break;
+                }
+
+                // ✅ INVALID CHOICE
+                else {
+                    System.out.println("Invalid choice! Pili ulit.");
+                }
+            }
+
+        } else if (ready.equalsIgnoreCase("no")) {
+            System.out.println("Ok, good luck!");
+        }
+
+        sc.close();
+    }
+}
+
+				
+			
+			
+			
+		
+		
+	
